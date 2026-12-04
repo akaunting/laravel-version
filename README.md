@@ -106,6 +106,8 @@ public function show(Version $version)
 <footer>{{ version('short') }}</footer>
 ```
 
+> **Security:** `long()` reveals the exact version, build and release date of your application, which helps attackers look up known vulnerabilities. Show only `short()` or `release()` on public pages, and keep `long()` and `full()` for admin panels, logs and the console.
+
 ### Artisan command
 
 ```bash
@@ -182,7 +184,7 @@ Pull requests are more than welcome. You must follow the PSR coding standards.
 
 ## Security
 
-If you discover any security related issues, please email security@akaunting.com instead of using the issue tracker.
+If you discover any security related issues, please email <security@akaunting.com> instead of using the issue tracker.
 
 ## Credits
 
