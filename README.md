@@ -10,7 +10,7 @@ This is a [SemVer](https://semver.org) compatible version management package for
 ## Requirements
 
 - PHP 5.5.9 or higher
-- Laravel 5.2 or higher (tested on Laravel 11, 12 and 13)
+- Laravel 5.2 or higher (tested on Laravel 12 and 13)
 
 ## Getting Started
 
