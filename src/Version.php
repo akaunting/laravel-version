@@ -7,6 +7,18 @@ use Illuminate\Support\Str;
 class Version
 {
     /**
+     * Methods that can be called through the version() helper.
+     *
+     * Kept as a static property (not a constant) to stay compatible with PHP 5.5.
+     *
+     * @var string[]
+     */
+    public static $methods = [
+        'name', 'code', 'major', 'minor', 'patch', 'build', 'status',
+        'date', 'time', 'zone', 'release', 'short', 'long',
+    ];
+
+    /**
      * The Laravel application instance.
      *
      * @var \Illuminate\Foundation\Application
@@ -28,16 +40,12 @@ class Version
     protected $is_lumen = false;
 
     /**
-     * @param Application $app
+     * @param \Illuminate\Contracts\Foundation\Application|null $app
      */
     public function __construct($app = null)
     {
-        if (!$app) {
-            $app = app();   //Fallback when $app is not given
-        }
-
-        $this->app = $app;
-        $this->version = $app->version();
+        $this->app = $app ?: app();
+        $this->version = method_exists($this->app, 'version') ? (string) $this->app->version() : '';
         $this->is_lumen = Str::contains($this->version, 'Lumen');
     }
 

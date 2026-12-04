@@ -1,10 +1,16 @@
 # Version management package for Laravel
 
+[![Tests](https://github.com/akaunting/laravel-version/actions/workflows/tests.yml/badge.svg)](https://github.com/akaunting/laravel-version/actions/workflows/tests.yml)
 [![Downloads](https://poser.pugx.org/akaunting/laravel-version/d/total.svg)](https://github.com/akaunting/laravel-version)
 [![StyleCI](https://styleci.io/repos/101269981/shield?style=flat&branch=master)](https://styleci.io/repos/101269981)
 [![License](https://poser.pugx.org/akaunting/laravel-version/license.svg)](LICENSE.md)
 
-This is a [SemVer](http://semver.org) compatible version management package for any software built on Laravel.
+This is a [SemVer](https://semver.org) compatible version management package for any software built on Laravel.
+
+## Requirements
+
+- PHP 5.5.9 or higher
+- Laravel 5.2 or higher (tested on Laravel 11, 12 and 13)
 
 ## Getting Started
 
@@ -18,13 +24,15 @@ composer require akaunting/laravel-version
 
 ### 2. Register (for Laravel < 5.5)
 
-Register the service provider in `config/app.php`
+On Laravel 5.5 and higher the service provider and the `Version` facade are registered automatically through package discovery.
+
+On older versions, register the service provider in `config/app.php`:
 
 ```php
 Akaunting\Version\Provider::class,
 ```
 
-Add alias if you want to use the facade.
+Add the alias if you want to use the facade:
 
 ```php
 'Version' => Akaunting\Version\Facade::class,
@@ -32,22 +40,92 @@ Add alias if you want to use the facade.
 
 ### 3. Publish
 
-Publish config file.
+Publish the config file:
 
 ```bash
 php artisan vendor:publish --tag=version
 ```
 
-
 ### 4. Configure
 
-You can change the version information of your app from `config/version.php` file
+Change the version information of your app in the `config/version.php` file:
+
+```php
+return [
+    'name'   => 'My App',
+    'code'   => 'Start',
+    'major'  => '1',
+    'minor'  => '0',
+    'patch'  => '0',
+    'build'  => '',
+    'status' => 'Stable',
+    'date'   => '10-August-2017',
+    'time'   => '15:30',
+    'zone'   => 'GMT +3',
+];
+```
 
 ## Usage
 
-### version($method = null)
+### Helper
 
-You can either enter the method like `version('short')` or leave it empty so you could firstly get the instance then call the methods like `version()->short()`
+```php
+version('short');     // 1.0.0
+version()->short();   // 1.0.0
+version('release');   // 1.0
+version('long');      // My App 1.0.0 Stable [ Start ] 10-August-2017 15:30 GMT +3
+```
+
+Calling `version()` without an argument returns the `Akaunting\Version\Version` instance. Only the methods listed below are accepted as a string argument; anything else throws an `InvalidArgumentException`.
+
+### Facade
+
+```php
+use Akaunting\Version\Facade as Version;
+
+Version::short();
+```
+
+### Dependency injection
+
+```php
+use Akaunting\Version\Version;
+
+public function show(Version $version)
+{
+    return $version->short();
+}
+```
+
+### Blade
+
+```blade
+<footer>{{ version('short') }}</footer>
+```
+
+### Available methods
+
+| Method      | Example output                                          |
+|-------------|---------------------------------------------------------|
+| `name()`    | `My App`                                                |
+| `code()`    | `Start`                                                 |
+| `major()`   | `1`                                                     |
+| `minor()`   | `0`                                                     |
+| `patch()`   | `0`                                                     |
+| `build()`   | `''`                                                    |
+| `status()`  | `Stable`                                                |
+| `date()`    | `10-August-2017`                                        |
+| `time()`    | `15:30`                                                 |
+| `zone()`    | `GMT +3`                                                |
+| `release()` | `1.0`                                                   |
+| `short()`   | `1.0.0`                                                 |
+| `long()`    | `My App 1.0.0 Stable [ Start ] 10-August-2017 15:30 GMT +3` |
+
+## Testing
+
+```bash
+composer test
+```
 
 ## Changelog
 
@@ -64,6 +142,7 @@ If you discover any security related issues, please email security@akaunting.com
 ## Credits
 
 - [Denis Duliçi](https://github.com/denisdulici)
+- [Cüneyt Şentürk](https://github.com/cuneytsenturk)
 - [All Contributors](../../contributors)
 
 ## License

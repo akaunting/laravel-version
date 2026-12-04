@@ -23,3 +23,8 @@
 *.scss linguist-vendored
 *.js linguist-vendored
 CHANGELOG.md export-ignore
+/.github export-ignore
+/tests export-ignore
+phpunit.xml.dist export-ignore
+.editorconfig export-ignore
+.styleci.yml export-ignore

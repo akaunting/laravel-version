@@ -3,7 +3,8 @@
     "description": "Version management package for Laravel",
     "keywords": [
         "laravel",
-        "version"
+        "version",
+        "semver"
     ],
     "license": "MIT",
     "authors": [
@@ -12,19 +13,37 @@
             "email": "info@akaunting.com",
             "homepage": "https://akaunting.com",
             "role": "Developer"
+        },
+        {
+            "name": "Cüneyt Şentürk",
+            "email": "cneytsenturk@gmail.com",
+            "homepage": "https://github.com/cuneytsenturk",
+            "role": "Developer"
         }
     ],
     "require": {
         "php": ">=5.5.9",
         "laravel/framework": ">=5.2.0"
     },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^10.5|^11.0|^12.0"
+    },
     "autoload": {
         "psr-4": {
-            "Akaunting\\Version\\": "./src"
+            "Akaunting\\Version\\": "src/"
         },
         "files": [
             "src/helpers.php"
         ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Akaunting\\Version\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
     },
     "extra": {
         "laravel": {
@@ -35,5 +54,10 @@
                 "Version": "Akaunting\\Version\\Facade"
             }
         }
-    }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }
