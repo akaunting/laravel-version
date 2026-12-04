@@ -87,6 +87,26 @@ class VersionTest extends TestCase
             ->assertExitCode(0);
     }
 
+    public function test_version_command_prints_long_version_by_default()
+    {
+        $this->artisan('version')
+            ->expectsOutput('App 2.3.4 Stable [ Nova ] 04-December-2026 10:00 GMT +3')
+            ->assertExitCode(0);
+    }
+
+    public function test_version_command_accepts_format_option()
+    {
+        $this->artisan('version', ['--format' => 'full'])
+            ->expectsOutput('2.3.4+567')
+            ->assertExitCode(0);
+    }
+
+    public function test_version_command_rejects_invalid_format()
+    {
+        $this->artisan('version', ['--format' => 'foo'])
+            ->assertExitCode(1);
+    }
+
     public function test_default_config_is_merged()
     {
         $this->assertNotNull(config('version.major'));

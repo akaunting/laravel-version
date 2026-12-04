@@ -104,6 +104,20 @@ public function show(Version $version)
 <footer>{{ version('short') }}</footer>
 ```
 
+### Artisan command
+
+```bash
+php artisan version                  # My App 1.0.0 Stable [ Start ] 10-August-2017 15:30 GMT +3
+php artisan version --format=short   # 1.0.0
+php artisan version --format=full    # 1.0.0+567
+```
+
+`--format` accepts any of the [available methods](#available-methods) and defaults to `long`. An unknown format exits with code `1`, so the command can be used safely in CI/CD scripts:
+
+```bash
+APP_VERSION=$(php artisan version --format=short)
+```
+
 ### Artisan about
 
 On Laravel 9.21 and higher the version information is added to the `php artisan about` command:

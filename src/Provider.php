@@ -39,6 +39,10 @@ class Provider extends ServiceProvider
             ], 'version');
         }
 
+        $this->commands([
+            Console\VersionCommand::class,
+        ]);
+
         $this->registerAboutCommand();
     }
 
