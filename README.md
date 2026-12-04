@@ -104,6 +104,23 @@ public function show(Version $version)
 <footer>{{ version('short') }}</footer>
 ```
 
+### Artisan about
+
+On Laravel 9.21 and higher the version information is added to the `php artisan about` command:
+
+```bash
+php artisan about --only=version
+```
+
+```text
+  Version ............................................................
+  Code ........................................................ Start
+  Name ....................................................... My App
+  Released .............................. 10-August-2017 15:30 GMT +3
+  Status ..................................................... Stable
+  Version ..................................................... 1.0.0
+```
+
 ### Available methods
 
 | Method      | Example output                                              |

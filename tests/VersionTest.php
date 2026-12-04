@@ -79,6 +79,14 @@ class VersionTest extends TestCase
         version('__construct');
     }
 
+    public function test_about_command_shows_version_section()
+    {
+        $this->artisan('about', ['--only' => 'version'])
+            ->expectsOutputToContain('2.3.4+567')
+            ->expectsOutputToContain('Nova')
+            ->assertExitCode(0);
+    }
+
     public function test_default_config_is_merged()
     {
         $this->assertNotNull(config('version.major'));
