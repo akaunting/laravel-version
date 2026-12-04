@@ -15,7 +15,7 @@ class Version
      */
     public static $methods = [
         'name', 'code', 'major', 'minor', 'patch', 'build', 'status',
-        'date', 'time', 'zone', 'release', 'short', 'long',
+        'date', 'time', 'zone', 'release', 'short', 'full', 'long',
     ];
 
     /**
@@ -167,6 +167,24 @@ class Version
     public static function short()
     {
         return static::release() . '.' . static::patch();
+    }
+
+    /**
+     * Get full SemVer version, including build metadata when set.
+     *
+     * Examples: 1.0.0, 1.0.0+567
+     *
+     * @return string
+     **/
+    public static function full()
+    {
+        $build = trim((string) static::build());
+
+        if ($build === '') {
+            return static::short();
+        }
+
+        return static::short() . '+' . $build;
     }
 
     /**

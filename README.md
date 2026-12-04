@@ -73,6 +73,7 @@ return [
 version('short');     // 1.0.0
 version()->short();   // 1.0.0
 version('release');   // 1.0
+version('full');      // 1.0.0+567 (1.0.0 when build is empty)
 version('long');      // My App 1.0.0 Stable [ Start ] 10-August-2017 15:30 GMT +3
 ```
 
@@ -105,21 +106,32 @@ public function show(Version $version)
 
 ### Available methods
 
-| Method      | Example output                                          |
-|-------------|---------------------------------------------------------|
-| `name()`    | `My App`                                                |
-| `code()`    | `Start`                                                 |
-| `major()`   | `1`                                                     |
-| `minor()`   | `0`                                                     |
-| `patch()`   | `0`                                                     |
-| `build()`   | `''`                                                    |
-| `status()`  | `Stable`                                                |
-| `date()`    | `10-August-2017`                                        |
-| `time()`    | `15:30`                                                 |
-| `zone()`    | `GMT +3`                                                |
-| `release()` | `1.0`                                                   |
-| `short()`   | `1.0.0`                                                 |
+| Method      | Example output                                              |
+|-------------|-------------------------------------------------------------|
+| `name()`    | `My App`                                                    |
+| `code()`    | `Start`                                                     |
+| `major()`   | `1`                                                         |
+| `minor()`   | `0`                                                         |
+| `patch()`   | `0`                                                         |
+| `build()`   | `''`                                                        |
+| `status()`  | `Stable`                                                    |
+| `date()`    | `10-August-2017`                                            |
+| `time()`    | `15:30`                                                     |
+| `zone()`    | `GMT +3`                                                    |
+| `release()` | `1.0`                                                       |
+| `short()`   | `1.0.0`                                                     |
+| `full()`    | `1.0.0+567` (`1.0.0` when `build` is empty)                 |
 | `long()`    | `My App 1.0.0 Stable [ Start ] 10-August-2017 15:30 GMT +3` |
+
+> **Note:** `full()` appends the build metadata with a `+` sign, as defined by [SemVer](https://semver.org/#spec-item-10). Build metadata must be ignored when comparing versions, but PHP's `version_compare()` does not ignore it (`version_compare('1.0.0+567', '1.0.0')` returns `1`). Use `short()` to compare versions:
+>
+> ```php
+> if (version_compare(version('short'), '2.0.0', '>=')) {
+>     // ...
+> }
+> ```
+>
+> A `+` is decoded as a space in URL query strings, so encode the value with `urlencode()` before putting it in a URL.
 
 ## Testing
 

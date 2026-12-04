@@ -51,6 +51,21 @@ class VersionTest extends TestCase
         $this->assertSame('App 2.3.4 Stable [ Nova ] 04-December-2026 10:00 GMT +3', version('long'));
     }
 
+    public function test_full_appends_build_metadata()
+    {
+        $this->assertSame('2.3.4+567', version('full'));
+        $this->assertSame('2.3.4+567', version()->full());
+    }
+
+    public function test_full_without_build_equals_short()
+    {
+        config(['version.build' => '']);
+        $this->assertSame('2.3.4', version('full'));
+
+        config(['version.build' => null]);
+        $this->assertSame('2.3.4', version('full'));
+    }
+
     public function test_facade_works()
     {
         $this->assertSame('2.3.4', Facade::short());
