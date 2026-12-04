@@ -79,6 +79,8 @@ version('long');      // My App 1.0.0 Stable [ Start ] 10-August-2017 15:30 GMT 
 
 Calling `version()` without an argument returns the `Akaunting\Version\Version` instance. Only the methods listed below are accepted as a string argument; anything else throws an `InvalidArgumentException`.
 
+> **Note:** The helper is only defined when no other `version()` function exists. If another package or your own code defines a global `version()` function first, that one is used instead of this helper, without any error. In that case use the [facade](#facade) or [dependency injection](#dependency-injection), which always work.
+
 ### Facade
 
 ```php
